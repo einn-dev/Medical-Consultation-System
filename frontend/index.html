@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MedCare Clinic — Medical Consultation System</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- LOGIN PAGE -->
+<div id="loginPage">
+    <div class="login-box animate__animated animate__fadeInUp">
+        <h1>MedCare Clinic</h1>
+        <p>Medical Consultation Database System</p>
+        <input type="text"     id="username" placeholder="Username">
+        <input type="password" id="password" placeholder="Password">
+        <select id="role">
+            <option value="">Select System Access Role</option>
+            <option value="Administrator">Administrator</option>
+            <option value="Doctor">Doctor</option>
+            <option value="Receptionist">Receptionist</option>
+            <option value="Cashier">Cashier</option>
+        </select>
+        <button class="login-btn" onclick="login()">Login</button>
+    </div>
+</div>
+
+<!-- MAIN SYSTEM -->
+<div id="mainSystem">
+
+    <div class="sidebar">
+        <h2>MedCare Clinic</h2>
+        <div id="userDisplayRole">Role</div>
+        <ul>
+            <li class="nav-item active" id="nav-dashboard"     onclick="switchTab('dashboard', this)">    <i class="fa-solid fa-chart-pie"></i>          Dashboard</li>
+            <li class="nav-item"        id="nav-patients"      onclick="switchTab('patients', this)">      <i class="fa-solid fa-user-injured"></i>       Patients</li>
+            <li class="nav-item"        id="nav-doctors"       onclick="switchTab('doctors', this)">       <i class="fa-solid fa-user-doctor"></i>        Doctors</li>
+            <li class="nav-item"        id="nav-appointments"  onclick="switchTab('appointments', this)">  <i class="fa-solid fa-calendar-check"></i>     Appointments</li>
+            <li class="nav-item"        id="nav-consultations" onclick="switchTab('consultations', this)"> <i class="fa-solid fa-file-medical"></i>       Consultations</li>
+            <li class="nav-item"        id="nav-medications"   onclick="switchTab('medications', this)">   <i class="fa-solid fa-pills"></i>              Medications</li>
+            <li class="nav-item"        id="nav-billing"       onclick="switchTab('billing', this)">       <i class="fa-solid fa-file-invoice-dollar"></i>Billing</li>
+            <li class="nav-item"        id="nav-referrals"     onclick="switchTab('referrals', this)">     <i class="fa-solid fa-notes-medical"></i>      Referrals</li>
+            <li class="nav-item"        id="nav-reports"       onclick="switchTab('reports', this)">       <i class="fa-solid fa-chart-line"></i>         Reports</li>
+        </ul>
+    </div>
+
+    <div class="main">
+        <div class="header">
+            <h1 id="pageTitle">Medical Consultation Dashboard</h1>
+            <button class="logout-btn" onclick="logout()">Logout</button>
+        </div>
+
+        <!-- DASHBOARD -->
+        <div id="dashboardSection" class="app-section active-section">
+            <div class="welcome-banner">
+                <h2 class="animate__animated animate__fadeInLeft">
+                    <i class="fa-solid fa-handshake-angle"></i> Welcome to MedCare Clinic Matrix
+                </h2>
+                <p>System Online. Your secure multi-role environment is running efficiently.</p>
+            </div>
+            <div class="cards">
+                <div class="card">
+                    <div><h3>Total Patients</h3><p id="patientCount">0</p></div>
+                    <i class="fa-solid fa-hospital-user"></i>
+                </div>
+                <div class="card">
+                    <div><h3>Active Doctors</h3><p id="doctorCount">0</p></div>
+                    <i class="fa-solid fa-user-md"></i>
+                </div>
+                <div class="card">
+                    <div><h3>Appointments</h3><p id="appointmentCount">0</p></div>
+                    <i class="fa-solid fa-calendar-days"></i>
+                </div>
+                <div class="card">
+                    <div><h3>Consultations</h3><p id="consultationCount">0</p></div>
+                    <i class="fa-solid fa-notes-medical"></i>
+                </div>
+            </div>
+            <div class="dashboard-grid">
+                <div class="info-panel animate__animated animate__fadeInUp">
+                    <h3><i class="fa-solid fa-user-tie"></i> On-Duty Medical Specialists</h3>
+                    <div class="doc-list">
+                        <div class="doc-card">
+                            <div class="doc-avatar">DR</div>
+                            <div class="doc-info"><h4>Dr. Ryan Alilio, MD</h4><p>Cardiology Specialists Consultant — Room 402</p></div>
+                        </div>
+                        <div class="doc-card">
+                            <div class="doc-avatar">DS</div>
+                            <div class="doc-info"><h4>Dr. Sarah Santos, MD</h4><p>Pediatric Medicine Practitioner — Room 205</p></div>
+                        </div>
+                        <div class="doc-card">
+                            <div class="doc-avatar">DM</div>
+                            <div class="doc-info"><h4>Dr. Michael Cruz, MD</h4><p>General Surgery Department Head — Consultation Unit 1</p></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="info-panel animate__animated animate__fadeInUp">
+                    <h3><i class="fa-solid fa-virus-covid"></i> Top Tracked Diagnoses</h3>
+                    <div class="disease-item">
+                        <div class="disease-details"><span>Hypertension</span><span>45 Cases</span></div>
+                        <div class="progress-bar-bg"><div class="progress-fill" style="width:75%"></div></div>
+                    </div>
+                    <div class="disease-item">
+                        <div class="disease-details"><span>Type 2 Diabetes Mellitus</span><span>30 Cases</span></div>
+                        <div class="progress-bar-bg"><div class="progress-fill" style="width:50%; background:#ff9800;"></div></div>
+                    </div>
+                    <div class="disease-item">
+                        <div class="disease-details"><span>Acute Nasopharyngitis</span><span>15 Cases</span></div>
+                        <div class="progress-bar-bg"><div class="progress-fill" style="width:25%; background:#2196f3;"></div></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- PATIENTS -->
+        <div id="patientsSection" class="app-section">
+            <div class="section">
+                <div class="section-header">
+                    <h2>Patient Records &amp; Registration</h2>
+                    <button onclick="openModal('patientModal')">Add Patient</button>
+                </div>
+                <div style="overflow-x:auto;">
+                    <table>
+                        <thead><tr>
+                            <th>ID</th><th>Full Name</th><th>Birth Date</th><th>Gender</th>
+                            <th>Contact</th><th>Address</th><th>Medical History</th><th>Action</th>
+                        </tr></thead>
+                        <tbody id="patientTable"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- DOCTORS -->
+        <div id="doctorsSection" class="app-section">
+            <div class="section">
+                <div class="section-header">
+                    <h2>Doctors Matrix</h2>
+                    <button onclick="openModal('doctorModal')">Add Doctor</button>
+                </div>
+                <table>
+                    <thead><tr>
+                        <th>ID</th><th>Name</th><th>Specialization</th><th>Department</th><th>Action</th>
+                    </tr></thead>
+                    <tbody id="doctorTable"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- APPOINTMENTS -->
+        <div id="appointmentsSection" class="app-section">
+            <div class="section">
+                <div class="section-header">
+                    <h2>Appointment Scheduling Logs</h2>
+                    <button onclick="openModal('appointmentModal')">Schedule Appointment</button>
+                </div>
+                <table>
+                    <thead><tr>
+                        <th>ID</th><th>Patient</th><th>Doctor</th><th>Date</th><th>Purpose</th><th>Action</th>
+                    </tr></thead>
+                    <tbody id="appointmentTable"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- CONSULTATIONS -->
+        <div id="consultationsSection" class="app-section">
+            <div class="section">
+                <div class="section-header">
+                    <h2>Consultation Records Matrix</h2>
+                    <button onclick="openModal('consultationModal')">Add Consultation</button>
+                </div>
+                <table>
+                    <thead><tr>
+                        <th>ID</th><th>Patient Name</th><th>Diagnosis</th><th>Prescription</th><th>Doctor</th><th>Action</th>
+                    </tr></thead>
+                    <tbody id="consultationTable"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- MEDICATIONS -->
+        <div id="medicationsSection" class="app-section">
+            <div class="section">
+                <h2>Pharmacy &amp; Prescription Track</h2>
+                <p class="text-muted" style="margin:15px 0;">Module ready for backend schema synchronization.</p>
+                <button class="action-btn" onclick="alert('Medication Tracker ready to pair with backend API.')">Check Stock Inventory</button>
+            </div>
+        </div>
+
+        <!-- BILLING -->
+        <div id="billingSection" class="app-section">
+            <div class="section">
+                <div class="section-header">
+                    <h2>Billing &amp; Payments Ledger</h2>
+                    <button onclick="openModal('manualBillingModal')">Create Manual Bill</button>
+                </div>
+                <div class="search-wrapper">
+                    <i class="fa-solid fa-search"></i>
+                    <input type="text" id="billingSearchInput" class="search-bar"
+                           onkeyup="searchBillingRecords()" placeholder="Search Patient Name...">
+                </div>
+                <div style="overflow-x:auto;">
+                    <table>
+                        <thead><tr>
+                            <th>Billing ID</th><th>Patient Name</th><th>Consultation Fee</th>
+                            <th>Lab Fee</th><th>Prescription Fee</th><th>Total Amount</th>
+                            <th>Payment Status</th><th>Action</th>
+                        </tr></thead>
+                        <tbody id="billingTable"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- REFERRALS -->
+        <div id="referralsSection" class="app-section">
+            <div class="section">
+                <h2>Inter-Departmental Referrals</h2>
+                <p class="text-muted" style="margin:15px 0;">External clinical exchange data pipeline status: Standby.</p>
+            </div>
+        </div>
+
+        <!-- REPORTS -->
+        <div id="reportsSection" class="app-section">
+            <div class="section">
+                <h2>System Analytics &amp; Reports</h2>
+                <p class="text-muted" style="margin-bottom:25px;">Generate real-time system performance audits and metrics data summaries.</p>
+                <button class="action-btn" onclick="generateReport()">Compile Data Report Summary</button>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<!-- MODALS -->
+<div class="modal" id="patientModal">
+    <div class="modal-content">
+        <span class="close" onclick="closeModal('patientModal')">&times;</span>
+        <h2>Add Patient</h2>
+        <form id="patientForm">
+            <input type="text" id="patientName"      placeholder="Full Name"       required>
+            <input type="date" id="patientBirthdate"                               required>
+            <select id="patientGender" required>
+                <option value="">Select Gender</option>
+                <option>Male</option><option>Female</option>
+            </select>
+            <input type="text" id="patientContact" placeholder="Contact Number"    required>
+            <input type="text" id="patientAddress" placeholder="Address"           required>
+            <textarea id="patientHistory"          placeholder="Medical History (optional)"></textarea>
+            <button type="submit" class="save-btn">Save Patient</button>
+        </form>
+    </div>
+</div>
+
+<div class="modal" id="doctorModal">
+    <div class="modal-content">
+        <span class="close" onclick="closeModal('doctorModal')">&times;</span>
+        <h2>Add Doctor</h2>
+        <form id="doctorForm">
+            <input type="text" id="doctorName"           placeholder="Doctor Full Name" required>
+            <input type="text" id="doctorSpecialization" placeholder="Specialization"   required>
+            <input type="text" id="doctorDepartment"     placeholder="Department"       required>
+            <button type="submit" class="save-btn">Save Doctor</button>
+        </form>
+    </div>
+</div>
+
+<div class="modal" id="appointmentModal">
+    <div class="modal-content">
+        <span class="close" onclick="closeModal('appointmentModal')">&times;</span>
+        <h2>Schedule Appointment</h2>
+        <form id="appointmentForm">
+            <input type="text" id="appointmentPatient" placeholder="Patient Name"     required>
+            <input type="text" id="appointmentDoctor"  placeholder="Doctor Name"      required>
+            <input type="date" id="appointmentDate"                                   required>
+            <input type="text" id="appointmentPurpose" placeholder="Purpose of Visit" required>
+            <button type="submit" class="save-btn">Save Appointment</button>
+        </form>
+    </div>
+</div>
+
+<div class="modal" id="consultationModal">
+    <div class="modal-content">
+        <span class="close" onclick="closeModal('consultationModal')">&times;</span>
+        <h2>Add Consultation Record</h2>
+        <form id="consultationForm">
+            <input type="text" id="consultPatientName" placeholder="Patient Name"               required>
+            <input type="text" id="diagnosis"          placeholder="Diagnosis Details"          required>
+            <input type="text" id="prescription"       placeholder="Prescription / Medications" required>
+            <input type="text" id="consultDoctor"      placeholder="Attending Doctor Name"      required>
+            <hr style="margin-bottom:10px; border:0; border-top:1px dashed #ccc;">
+            <p style="font-size:12px; font-weight:bold; color:#0f8b5f; margin-bottom:5px;">Link Billing Entry Charges (₱):</p>
+            <input type="number" id="billConsultFee" placeholder="Consultation Fee" value="500" required>
+            <input type="number" id="billLabFee"     placeholder="Laboratory Fee"   value="0"   required>
+            <input type="number" id="billPrescFee"   placeholder="Prescription Fee" value="0"   required>
+            <button type="submit" class="save-btn">Save &amp; Process to Billing</button>
+        </form>
+    </div>
+</div>
+
+<div class="modal" id="manualBillingModal">
+    <div class="modal-content">
+        <span class="close" onclick="closeModal('manualBillingModal')">&times;</span>
+        <h2>Create Billing Entry</h2>
+        <form id="manualBillingForm">
+            <input type="text"   id="mBillPatientName" placeholder="Patient Name"         required>
+            <input type="number" id="mBillConsult"     placeholder="Consultation Fee (₱)" required>
+            <input type="number" id="mBillLab"         placeholder="Laboratory Fee (₱)"   required>
+            <input type="number" id="mBillPresc"       placeholder="Prescription Fee (₱)" required>
+            <button type="submit" class="save-btn">Generate Bill</button>
+        </form>
+    </div>
+</div>
+
+<!-- SCRIPTS — load in this exact order -->
+<script src="js/api.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/modules/patients.js"></script>
+<script src="js/modules/doctors.js"></script>
+<script src="js/modules/appointments.js"></script>
+<script src="js/modules/consultations.js"></script>
+<script src="js/modules/billing.js"></script>
+<script src="js/modules/reports.js"></script>
+
+</body>
+</html>
