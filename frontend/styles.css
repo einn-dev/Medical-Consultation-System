@@ -37,16 +37,8 @@
 }
 
 body {
-    /* Define the image, then add the fallback color at the end */
-    background-image: url('images/background.jpg');
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
-    background-attachment: fixed;
     
-    /* Use the color variable as a fallback if the image fails to load */
-    background-color: var(--bg); 
-    
+    background: var(--bg);
     color: var(--text);
 }
 
@@ -75,7 +67,7 @@ body {
     display: flex;
     justify-content: center;
     align-items: center;
-    background: url('../assets/hospital.jfif') center/cover no-repeat;
+    background: url('images/background.jpg') center/cover no-repeat;
 }
 
 .login-box {
@@ -318,8 +310,6 @@ body {
     border-radius: 5px;
     transition: width 1s ease-in-out;
 }
-
-/* ── 6. COMPONENTS ────────────────────────────────────────── */
 
 /* Section wrapper */
 .section {
