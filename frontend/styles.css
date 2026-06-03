@@ -37,7 +37,16 @@
 }
 
 body {
-    background: var(--bg);
+    /* Define the image, then add the fallback color at the end */
+    background-image: url('images/background.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    
+    /* Use the color variable as a fallback if the image fails to load */
+    background-color: var(--bg); 
+    
     color: var(--text);
 }
 

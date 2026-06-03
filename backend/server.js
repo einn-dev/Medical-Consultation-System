@@ -16,6 +16,10 @@ app.use(cors({
 }));
 app.use(express.json());
 
+const path = require('path');
+
+// Add this line to serve your static files
+app.use(express.static(path.join(__dirname, '../frontend')));
 // Routes
 app.use('/api/patients',      require('./routes/patients'));
 app.use('/api/doctors',       require('./routes/doctors'));
